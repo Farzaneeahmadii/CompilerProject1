@@ -1,27 +1,43 @@
-Zahra Ahmadi
-```
-g++ -std=c++17 -O2 -Wall -Wextra -pedantic main.cpp -o bminor.exe
-```
+# B-Minor Compiler
 
-## Run
+Original project by Zahra Ahmadi.
 
-```sh
-./bminor --tokens examples/example.bminor
+## Build and run on Windows
+
+Install GCC so that PowerShell can find g++, then run:
+
+~~~powershell
+.\build.ps1
+.\bminor.exe --tokens examples/example.bminor
+.\bminor.exe --ast examples/example.bminor
+.\bminor.exe --ansi examples/example.bminor
+.\bminor.exe --html examples/example.bminor | Set-Content -Encoding utf8 highlighted.html
+~~~
+
+## Build and run on Linux
+
+~~~sh
+g++ -std=c++17 -O2 -Wall -Wextra -pedantic main.cpp -o bminor
 ./bminor --ast examples/example.bminor
-./bminor --ansi examples/example.bminor
-./bminor --html examples/example.bminor > highlighted.html
-```
+~~~
 
-On Windows, replace `./bminor` with `bminor.exe`.
+The token mode prints token kinds, lexemes, and source positions.
+The AST mode prints the abstract syntax tree and shows missing type annotations
+as `<null>`. The ANSI and HTML modes produce syntax-highlighted output for the
+terminal and browser, respectively.
 
-- `--tokens`: prints the source filename, token type, lexeme, line, and column.
-- `--ast`: prints the AST and source positions. Type annotations are empty in
-  this phase and are shown as `<null>`.
-- `--ansi`: prints the original source with ANSI colors.
-- `--html`: writes a standalone HTML document with embedded CSS.
+The compiler returns 0 on success, 1 for lexical or syntax errors, and 2 for
+command-line or input-file errors.
 
-The program returns `0` when no diagnostics are produced, `1` when lexical or
-syntax diagnostics are found, and `2` for command-line or input-file errors.
+## Run the tests
+
+Build the compiler first, then run these tests with Python 3:
+
+~~~sh
+python -m unittest discover -s tests -v
+~~~
+
+The tests cover token positions, AST output, and diagnostics for invalid input.
 
 ## Project files
 
@@ -30,6 +46,8 @@ syntax diagnostics are found, and `2` for command-line or input-file errors.
 - `lexical-rules.md`: token definitions and matching rules.
 - `examples/example.bminor`: a valid sample program.
 - `examples/invalid.bminor`: an intentionally invalid sample for diagnostics.
+- `build.ps1`: Windows build script.
+- `tests/test_cli.py`: command-line tests.
 
 The parser uses a recursive-descent strategy. Expression parsing is organized
 by precedence levels, avoiding left recursion. Syntax errors are reported and
