@@ -1,0 +1,14 @@
+puts: function void (s: string);
+square: function integer (x: integer) = {
+    return x ^ 2;
+}
+main: function integer () = {
+    number: integer = 5;
+    result: integer = square(number);
+    if (result >= 25) {
+        print "result = ", result, "\n";
+    } else {
+        print "too small\n";
+    }
+    return 0;
+}

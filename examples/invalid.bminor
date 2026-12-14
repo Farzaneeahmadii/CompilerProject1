@@ -1,0 +1,6 @@
+main: function integer () = {
+    value: integer = ;
+    print "continues after syntax error";
+    @
+    return 0;
+}
